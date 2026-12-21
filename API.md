@@ -1,15 +1,15 @@
-# 五位编码接口草案
+# format_base32 API
 
-建议导入名为 `format_base32`。以下为讨论用伪签名，未承诺 K ABI。
+Import as `format_base32`.
 
-```text
-decode_base32(input, options) -> Result
-base32_diagnostic(error) -> Diagnostic
+```k
+fn base32_diagnostic(rc: i64) -> const u8[:]
+fn alphabet(hex: bool) -> const u8[:]
+fn encoded_len(src_len: i64, padded: bool) -> i64
+fn decoded_max_len(b32_len: i64) -> i64
+fn encode_base32(src: const u8[:], hex: bool, padded: bool, out: u8[>..]&)
+fn decode_base32(src: const u8[:], hex: bool, padded: bool, fold: bool, wrapped: bool, out: u8[>..]&, line: i64&, col: i64&) -> i64
+fn encode_std(src: const u8[:], out: u8[>..]&)
+fn decode_std(src: const u8[:], out: u8[>..]&) -> bool
+fn is_valid_base32(src: const u8[:], hex: bool, padded: bool, fold: bool, wrapped: bool) -> bool
 ```
-
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 交换记录与编码设置，首个夹具使用「为五位编码构造最小有效交换记录与编码设置，调用 decode_base32。对照组覆盖空列、特殊字符及混合换行」 |
-| 成功 | 返回规范字段或编码文本，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。畸形字段返回行列信息 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |

@@ -15,4 +15,7 @@ fn main() {
             law(k, valid, rc == 0, ok); k += 1;
         } j += 1;
     } } }
+    var se: u8[>..] = []; format_base32::encode_std("foobar", se);
+    var sd: u8[>..] = []; let dok = format_base32::decode_std(se[..], sd);
+    law(k, true, dok, sd[..] == "foobar" && format_base32::encoded_len(6, true) == 16 && format_base32::decoded_max_len(16) == 10 && format_base32::is_valid_base32(se[..], false, true, false, false));
 }
