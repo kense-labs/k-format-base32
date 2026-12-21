@@ -9,5 +9,8 @@ fn main() {
     assert(format_base32::decode_base32("my", false, false, true, false, out, row, col) == 0 && out[12] == 102);
     var encoded = str(""); format_base32::encode_base32(",\r\n|\x00", false, false, encoded);
     var back = str(""); assert(format_base32::decode_base32(encoded, false, false, false, false, back, row, col) == 0 && back[..] == ",\r\n|\x00");
+    var big32: u8[50] = [97; 50]; var b32e: u8[>..] = []; var b32d: u8[>..] = []; var bl = 0; var bc = 0;
+    format_base32::encode_base32(big32[..], false, true, b32e);
+    assert(format_base32::decode_base32(b32e[..], false, true, true, true, b32d, bl, bc) == 0 && b32d[..] == big32[..]);
     print("E2E OK");
 }
